@@ -174,9 +174,72 @@ h2{font-weight:600;font-size:36px;line-height:1.1}
 .bc{font:600 14px var(--sans);color:#6e2a58;min-height:20px;margin:6px 0 14px}
 .bw .btn{margin-bottom:22px}
 @media (prefers-reduced-motion:reduce){.lt-env,.lt-flap,.lt-seal,.lt-paper,.lt-clip,.lt-text>*,.bo{transition:none!important}.lt.open .lt-text>*{transition-delay:0s}}
+
+/* ===== Apology letter: hold the seal, letter writes itself ===== */
+.sorry{padding-top:calc(44px + env(safe-area-inset-top));text-align:center}
+.sorry .sr-h{font-family:var(--script);font-weight:700;font-size:clamp(34px,10vw,44px);line-height:1.1;margin:0 0 8px}
+.sorry .sub{max-width:340px;margin:0 auto 18px}
+.sr-top{display:flex;flex-direction:column;align-items:center;max-height:280px;overflow:hidden;transition:max-height .7s ease,opacity .5s}
+.sorry.broken .sr-top{max-height:0;opacity:0}
+.sr-ring{--p:0;width:152px;height:152px;border-radius:50%;display:grid;place-items:center;margin-top:6px;background:conic-gradient(var(--pink) calc(var(--p) * 1turn),rgba(255,255,255,.14) 0)}
+.sr-wax{width:128px;height:128px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;font-size:46px;background:radial-gradient(circle at 35% 30%,#d94a6c,#8f1d3f 72%);box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 -6px 12px rgba(50,0,20,.45),inset 0 4px 8px rgba(255,160,180,.25);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .25s}
+.sr-wax.press{transform:scale(.94)}
+.sorry.broken .sr-wax{transform:scale(.2) rotate(50deg);opacity:0;transition:transform .5s,opacity .4s}
+.sr-hint{margin:14px 0 6px;font-size:15px;color:var(--rose);min-height:22px}
+.sr-paper{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1s ease;text-align:left}
+.sorry.broken .sr-paper{grid-template-rows:1fr}
+.sr-clip{overflow:hidden;min-height:0;visibility:hidden;border-radius:22px;background:linear-gradient(#fff7fb,#ffe9f2);box-shadow:0 14px 30px rgba(0,0,0,.28);transition:visibility 0s 1s}
+.sorry.broken .sr-clip{visibility:visible;transition-delay:0s}
+.sr-body{padding:26px 24px 8px;color:#4a1650;font-family:var(--serif);font-size:22px;line-height:1.5;font-weight:600}
+.sr-body p{margin:0 0 16px}
+.sr-body .sr-hi{font-family:var(--script);font-size:32px;font-weight:700;line-height:1.2;color:#8a2a63}
+.sr-body .sr-sign{font-family:var(--script);font-size:28px;font-weight:700;color:#8a2a63;text-align:right}
+.sr-body p.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.12em;background:#8a2a63;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sr-skip{display:none;margin:0 20px 14px auto;padding:6px;background:none;border:0;color:#8a2a63;font:600 14px var(--sans);text-decoration:underline;cursor:pointer}
+.sr-skip.on{display:block}
+.sr-after{max-height:0;overflow:hidden;opacity:0;padding:0 24px;color:#4a1650;transition:opacity .8s,max-height 1.2s}
+.sr-after.on{max-height:1600px;opacity:1;padding:4px 24px 28px}
+.sr-after h3{font-family:var(--script);font-size:28px;font-weight:700;color:#8a2a63;margin:8px 0 12px}
+.pr{display:flex;gap:12px;align-items:center;width:100%;margin-bottom:10px;padding:14px 16px;text-align:left;color:#4a1650;font:inherit;cursor:pointer;border:1px solid rgba(138,42,99,.3);border-radius:18px;background:rgba(255,126,182,.12);transition:background .4s}
+.pr .t{font-family:var(--serif);font-weight:600;font-style:italic;font-size:21px;line-height:1.3;filter:blur(7px);opacity:.55;transition:.45s}
+.pr.open{background:rgba(255,126,182,.28)}
+.pr.open .t{filter:none;opacity:1}
+.sr-ch .q{font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px;color:#5a1b4a;margin:24px 0 12px}
+.sr-btns{display:flex;flex-direction:column;gap:10px}
+.sr-b2{padding:13px 22px;font:600 16px var(--sans);color:#5a1b4a;background:transparent;border:1.5px solid #8a2a63;border-radius:999px;cursor:pointer}
+.sr-b2:active{transform:scale(.97)}
+.sr-reply{min-height:28px;margin:14px 0 0;font-family:var(--serif);font-style:italic;font-weight:600;font-size:21px;line-height:1.35;color:#5a1b4a}
+@media (prefers-reduced-motion:reduce){.sr-top,.sr-wax,.sr-paper,.sr-clip,.sr-after,.pr .t{transition:none!important}.sr-body p.typing::after{animation:none}}
 </style>
 </head>
 <body>
+
+<section class="sorry" id="sorry">
+  <h2 class="sr-h" id="srH">Before you scroll…</h2>
+  <p class="sub" id="srSub">I wrote you something. Read it only when you’re ready.</p>
+  <div class="sr-top">
+    <div class="sr-ring" id="srRing"><button type="button" class="sr-wax" id="srWax" aria-label="Press and hold to break the seal and open my letter">💗</button></div>
+    <div class="sr-hint" id="srHint">Press and hold the seal</div>
+  </div>
+  <div class="sr-paper"><div class="sr-clip">
+    <div class="sr-body" id="srBody"></div>
+    <button type="button" class="sr-skip" id="srSkip">Show it all</button>
+    <div class="sr-after" id="srAfter">
+      <h3>What I promise you</h3>
+      <div id="srProm"></div>
+      <div class="sr-ch">
+        <p class="q">However you feel, it’s okay. You choose.</p>
+        <div class="sr-btns">
+          <button type="button" class="sr-b2" data-r="read">I’ve read it</button>
+          <button type="button" class="sr-b2" data-r="time">I need more time</button>
+          <button type="button" class="sr-b2" data-r="talk">Let’s talk</button>
+        </div>
+        <p class="sr-reply" id="srReply" aria-live="polite"></p>
+      </div>
+    </div>
+  </div></div>
+</section>
 
 <section class="hero">
   <button class="big" id="heart" aria-label="Send love">💗</button>
@@ -230,7 +293,7 @@ h2{font-weight:600;font-size:36px;line-height:1.1}
   <div class="counter" id="favC"></div>
 </section>
 
-<div class="foot">Always yours 💗<br><a class="btn" id="textMe" href="#">Text me 💗</a></div>
+<div class="foot">Always yours 💗<br><a class="btn" id="textMe" href="#">WhatsApp me 💗</a></div>
 <div class="ovl" id="ovl"></div>
 
 <div class="lb" id="lb">
@@ -307,7 +370,7 @@ const SONGS = [
 // Start date of your relationship (YYYY-MM-DD). Leave empty to hide the days counter.
 const START_DATE = "";
 // Your phone number for the "Text me" button, e.g. "+94771234567". Leave empty to let her pick the contact.
-const MY_PHONE = "";
+const MY_PHONE = "+94707155335";
 
 // Open when... letters. Edit the words, or copy a block to add more.
 const WHEN = [
@@ -373,6 +436,28 @@ const MISS_LINES = [
   "I'm so proud to call you mine.",
   "You are my sweetest dream, and I'm wide awake.",
 ];
+// Apology letter (the first thing she sees). Edit the words below.
+const SORRY = {
+  // Each line below is one paragraph of the letter. Edit the words, or add/remove lines.
+  letter: [
+    "I hope you find this letter.",
+    "I know I’m treating you badly. Really badly. My actions show that I don’t care about you at all, but I do care about you. I always think about you.",
+    "I’m a person who dates to marry.",
+    "I’ve been looking at our pictures for the past few days.",
+    "Don’t get me wrong. I don’t know if you’ve caught feelings for another guy, but I will never have feelings for any other girl. There’s no space for anyone else.",
+    "I’m serious. I didn’t avoid you these past few days. You know what happened to me in the last few months: my phone broke, and my bike broke. Because of that, I couldn’t come to meet you. I was ashamed of myself.",
+    "I’m doing a job and I can’t even take my girl on a proper date. That’s what I’ve been thinking about all the time, and it’s been worrying me so much.",
+    "From this month it will be okay, because I’ve paid all the bills I had. Now it’s going to be okay. I promise you!",
+    "I’m sorry, Manu. I love you.",
+  ],
+  promises: [
+    "I’ll listen first, and explain myself second.",
+    "I’ll talk to you with patience, even when I’m frustrated.",
+    "I’ll let my actions say sorry, not just my words.",
+    "I’ll keep choosing you, on the easy days and the hard ones.",
+  ],
+};
+
 /* ===== END ===== */
 
 document.documentElement.classList.add("js");
@@ -394,7 +479,7 @@ function burst(x, y, n = 8) {
   if (navigator.vibrate) navigator.vibrate(15);
 }
 document.addEventListener("pointerdown", e => {
-  if (!e.target.closest(".btn,.big,.lb,.vid")) burst(e.clientX, e.clientY, 3);
+  if (!e.target.closest(".btn,.big,.lb,.vid,.sorry")) burst(e.clientX, e.clientY, 3);
 });
 
 function rain(n = 70, quick = false) {
@@ -621,6 +706,96 @@ WHEN.forEach((L, idx) => {
   });
   $("env").appendChild(art);
 });
+
+/* ===== Apology letter logic ===== */
+function smsHref(body) {
+  const d = (MY_PHONE || "").replace(/\D/g, "");
+  if (d) return "https://wa.me/" + d + "?text=" + encodeURIComponent(body);
+  return "sms:?&body=" + encodeURIComponent(body);
+}
+$("textMe").href = smsHref("Hi 💗");
+
+(function () {
+  const sorry = $("sorry"), ring = $("srRing"), wax = $("srWax"), hint = $("srHint");
+  const body = $("srBody"), skipB = $("srSkip"), after = $("srAfter");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let seen = false; try { seen = localStorage.getItem("sorryOpen") === "1"; } catch (e) {}
+
+  const paras = [];
+  paras.push({t: HER_NAME ? HER_NAME + "," : "My love,", c: "sr-hi"});
+  SORRY.letter.forEach(t => paras.push({t: t}));
+  paras.push({t: "Yours, always 💗", c: "sr-sign"});
+
+  SORRY.promises.forEach(txt => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "pr";
+    b.innerHTML = '<span class="h">🤍</span><span class="t"></span>';
+    b.querySelector(".t").textContent = txt;
+    b.onclick = () => { b.classList.add("open"); b.querySelector(".h").textContent = "💗"; };
+    $("srProm").appendChild(b);
+  });
+  const REPLY = {
+    read: "Thank you for reading it. That means more than I can say. 💗",
+    time: "Of course. Take all the time you need. I’ll be here, and I’ll wait. 💗",
+  };
+  sorry.querySelectorAll(".sr-b2").forEach(b => b.onclick = () => {
+    const r = b.dataset.r;
+    if (r === "talk") { location.href = smsHref("Hi, I read your letter. Can we talk?"); return; }
+    $("srReply").textContent = REPLY[r];
+  });
+
+  let skip = false;
+  function finish() { skipB.classList.remove("on"); after.classList.add("on"); }
+  skipB.onclick = () => { skip = true; };
+  async function typeLetter() {
+    skipB.classList.add("on");
+    for (const it of paras) {
+      const p = document.createElement("p"); if (it.c) p.className = it.c; body.appendChild(p);
+      if (skip || reduce) { p.textContent = it.t; continue; }
+      p.classList.add("typing");
+      for (const ch of Array.from(it.t)) {
+        if (skip) { p.textContent = it.t; break; }
+        p.textContent += ch;
+        await sleep(/[.!?]/.test(ch) ? 380 : ch === "," ? 140 : 20);
+      }
+      p.classList.remove("typing");
+      if (!skip) await sleep(550);
+    }
+    finish();
+  }
+  function showAll() { paras.forEach(it => { const p = document.createElement("p"); if (it.c) p.className = it.c; p.textContent = it.t; body.appendChild(p); }); finish(); }
+
+  let done = false, raf = null, t0 = 0;
+  function setP(p) { ring.style.setProperty("--p", p); }
+  function breakSeal() {
+    if (done) return; done = true;
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    setP(1); sorry.classList.add("broken");
+    if (navigator.vibrate) navigator.vibrate(30);
+    try { localStorage.setItem("sorryOpen", "1"); } catch (e) {}
+    setTimeout(() => sorry.scrollIntoView({behavior: "smooth", block: "start"}), 300);
+    setTimeout(typeLetter, 900);
+  }
+  function step(ts) {
+    if (!t0) t0 = ts;
+    const p = Math.min((ts - t0) / 1200, 1); setP(p);
+    if (p >= 1) { raf = null; breakSeal(); return; }
+    raf = requestAnimationFrame(step);
+  }
+  function begin() { if (done || raf) return; t0 = 0; wax.classList.add("press"); raf = requestAnimationFrame(step); }
+  function end() {
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    if (!done) { setP(0); wax.classList.remove("press"); hint.textContent = "Keep holding, a little longer"; }
+  }
+  wax.addEventListener("pointerdown", begin);
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => wax.addEventListener(ev, end));
+  wax.addEventListener("contextmenu", e => e.preventDefault());
+  wax.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); breakSeal(); } });
+
+  if (seen) {
+    done = true; sorry.classList.add("broken"); showAll();
+  }
+})();
 
 FAVORITES.forEach(t => {
   const b = document.createElement("button"); b.className = "chip"; b.textContent = t;
