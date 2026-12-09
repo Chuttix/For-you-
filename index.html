@@ -139,6 +139,41 @@ h2{font-weight:600;font-size:36px;line-height:1.1}
 .s .vid iframe.sp{aspect-ratio:auto;height:152px;border-radius:14px}
 .s.spin .vid{max-height:300px}
 .yl{display:block;margin-top:8px;font-size:13px;color:var(--rose);text-align:center}
+
+/* ===== Open when… sealed letters ===== */
+.env{gap:18px}
+.lt{scroll-margin-top:calc(16px + env(safe-area-inset-top))}
+.lt-env{position:relative;display:block;width:100%;height:172px;padding:0;border:0;border-radius:22px;cursor:pointer;overflow:hidden;perspective:900px;color:#4a1650;font:inherit;background:linear-gradient(165deg,#ffe3ef,#ffb6d5);box-shadow:0 12px 30px rgba(0,0,0,.3);transition:height .6s ease,border-radius .5s,transform .3s}
+.lt-env:active{transform:scale(.985)}
+.lt-env::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(to top left,transparent calc(50% - .6px),rgba(110,42,88,.22) 50%,transparent calc(50% + .6px)) left bottom/50% 58% no-repeat,
+  linear-gradient(to top right,transparent calc(50% - .6px),rgba(110,42,88,.22) 50%,transparent calc(50% + .6px)) right bottom/50% 58% no-repeat}
+.lt-flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:2;background:linear-gradient(#ff9cc8,#f77fb4);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .8s cubic-bezier(.5,0,.2,1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lt.open .lt-flap{transform:rotateX(180deg)}
+.lt-title{position:absolute;top:24px;left:0;right:0;z-index:3;padding:0 14px;font-family:var(--script);font-weight:700;font-size:clamp(23px,6.6vw,31px);line-height:1.1;text-align:center}
+.lt-seal{position:absolute;left:50%;top:62%;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:4;border-radius:50%;display:grid;place-items:center;font-size:26px;background:radial-gradient(circle at 35% 30%,#ff8fb0,#d9366f 72%);box-shadow:0 4px 12px rgba(120,10,50,.45),inset 0 -3px 6px rgba(90,0,30,.35);transition:transform .5s,opacity .4s}
+.lt.open .lt-seal{transform:scale(.2) rotate(60deg);opacity:0;pointer-events:none}
+.lt-hint{position:absolute;bottom:12px;left:0;right:0;z-index:3;font:600 13px var(--sans);color:#6e2a58}
+.lt.open .lt-env{height:112px;border-radius:22px 22px 0 0}
+.lt-paper{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s ease}
+.lt.open .lt-paper{grid-template-rows:1fr}
+.lt-clip{overflow:hidden;min-height:0;visibility:hidden;border-radius:0 0 22px 22px;background:linear-gradient(#fff7fb,#ffe9f2);box-shadow:0 14px 30px rgba(0,0,0,.25);transition:visibility 0s .9s}
+.lt.open .lt-clip{visibility:visible;transition-delay:0s}
+.lt-text{padding:26px 24px 28px;color:#4a1650;font-family:var(--serif);font-size:22px;line-height:1.45;font-weight:600}
+.lt-text p{margin:0 0 16px;white-space:pre-line}
+.lt-text .lt-hi{font-family:var(--script);font-size:30px;font-weight:700;line-height:1.2;color:#8a2a63}
+.lt-text .lt-sign{font-family:var(--script);font-size:28px;font-weight:700;color:#8a2a63;text-align:right;margin:22px 0 0}
+.lt-text>*{opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s}
+.lt.open .lt-text>*{opacity:1;transform:none;transition-delay:calc(.5s + var(--i,0) * .32s)}
+
+.bw{display:flex;flex-direction:column;align-items:center;text-align:center;margin:6px 0 18px;padding:6px 0 4px;border-radius:20px;background:rgba(255,126,182,.14)}
+.bo{width:96px;height:96px;margin:44px 0 38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 32%,#ffb3d3,#ff6fae 72%);box-shadow:0 0 0 10px rgba(255,126,182,.2),0 0 36px rgba(255,126,182,.5);transition:transform 4s ease-in-out}
+.bo.in{transform:scale(1.5)}
+.bo b{font:700 40px var(--serif);font-style:normal;color:#4a1650}
+.bl{font-family:var(--serif);font-style:italic;font-weight:600;font-size:25px;line-height:1.2;color:#5a1b4a;min-height:34px;padding:0 14px}
+.bc{font:600 14px var(--sans);color:#6e2a58;min-height:20px;margin:6px 0 14px}
+.bw .btn{margin-bottom:22px}
+@media (prefers-reduced-motion:reduce){.lt-env,.lt-flap,.lt-seal,.lt-paper,.lt-clip,.lt-text>*,.bo{transition:none!important}.lt.open .lt-text>*{transition-delay:0s}}
 </style>
 </head>
 <body>
@@ -166,7 +201,7 @@ h2{font-weight:600;font-size:36px;line-height:1.1}
 
 <section>
   <h2>Open when…</h2>
-  <p class="sub">Little letters for the moments you need me. Tap one to open it.</p>
+  <p class="sub">Little sealed letters for the moments you need me. Tap an envelope to open it.</p>
   <div class="env" id="env"></div>
 </section>
 
@@ -276,9 +311,48 @@ const MY_PHONE = "";
 
 // Open when... letters. Edit the words, or copy a block to add more.
 const WHEN = [
-  {title:"Open when you're sad", extra:"breathe", text:"Hey, my love.\n\nI know today feels heavy, and I wish I could hold you right now. You are so much stronger than this moment. You're the one who keeps helping everyone around you, so let someone take care of you for a little while.\n\nBreathe with me. It's okay to cry. It's okay to rest. I'm so proud of you, and I love you more than any bad day can take away.\n\nThis will pass, and I'm right here. 💗"},
-  {title:"Open when you miss me", text:"I miss you too. Always.\n\nLook through our photos, play our songs, and know I'm thinking about you right now. Soon I'll see you and hold you tight.\n\nUntil then, take all of this: 💗💗💗"},
-  {title:"Open when you can't sleep", text:"Close your eyes.\n\nPut on one of our songs, softly. Picture my forehead against yours, like in our photos. You're safe, you're loved, and tomorrow is another day with me in it.\n\nGoodnight, my love. 💗"},
+  {title:"Open when you’re sad", text:`Hey, my love.
+
+I’m so sorry today feels heavy. I wish more than anything that I could be right next to you, holding you until everything gets quieter.
+
+So let’s slow it all down together. Just you and me, one breath at a time.
+
+{{breathe}}
+
+You’re the one who gives and gives. You help everyone, even when you’re tired, even when nobody notices. So hear this from me: you’re allowed to rest. You’re allowed to cry. You don’t have to be strong for anyone tonight.
+
+This feeling is a cloud, baby, not the sky. It moves, and it passes. And when it does, I’ll still be here, loving you exactly the same.
+
+You are enough, exactly as you are. I’m so proud of you, and I love you more than any bad day could ever take away.`},
+  {title:"Open when you’re happy", fx:"rain", text:`Look at you, smiling. 🥹
+
+I don’t even need to know why. If you’re happy, I’m happy. That’s just how it works with us.
+
+Stay in this feeling a little longer. Let it fill you all the way up. You deserve every bit of it, because you give so much light to everyone around you.
+
+Now tell me everything. I want to hear every detail. Or send me a picture of that smile and I’ll fall for you all over again.
+
+Thank you for being the reason I smile, too. Now go do a little happy dance for me. 💃💗`},
+  {title:"Open when you miss me", text:`I miss you too. More than I know how to say.
+
+I miss your voice, your laugh, the way you look at me when you think I’m not noticing. I miss how every hard thing feels easier when you’re near.
+
+Here’s what I want you to hold on to: every distance has an end. I’m counting down to the day I can wrap my arms around you again, and I think of you in all the quiet moments, far more than you’d guess.
+
+Go look through our photos. Play one of our songs and close your eyes. I’m right there in the melody.
+
+Until then, take all of this, it’s all yours:
+
+💗💗💗💗💗
+
+Soon, my love. Very soon.`},
+  {title:"Open when you can’t sleep", text:`Close your eyes, love.
+
+Put on one of our songs, softly. Picture my forehead against yours, like in our photos. Let your shoulders drop and let the day go. You did enough today.
+
+You’re safe, you’re loved, and tomorrow is another day with me in it.
+
+Goodnight, my love. Sweet dreams. 💗`},
 ];
 
 const FAVORITES = ["Your smile","Your voice","How you care","Your laugh","The way you look at me"];
@@ -475,6 +549,77 @@ SONGS.forEach(s => {
   }
   go.onclick = toggle; disc.onclick = toggle;
   $("songs").appendChild(d);
+});
+
+/* ===== Open when… letters: render, open on touch, breathing counter ===== */
+function breathWidget() {
+  const w = document.createElement("div"); w.className = "bw";
+  w.innerHTML = '<div class="bo" aria-hidden="true"><b>💗</b></div><div class="bl" aria-live="polite"></div><div class="bc"></div><button type="button" class="btn">Breathe with me</button>';
+  const orb = w.querySelector(".bo"), num = orb.querySelector("b"), lab = w.querySelector(".bl"), cnt = w.querySelector(".bc"), btn = w.querySelector(".btn");
+  const PH = [["Breathe in", 4, true], ["Hold", 2, null], ["Breathe out", 6, false]];
+  const TOTAL = 5;
+  let t = null, breath = 0, ph = 0, left = 0;
+  const IDLE = "One minute. Just you and me.";
+  lab.textContent = IDLE;
+  function setPhase() {
+    const p = PH[ph]; left = p[1];
+    lab.textContent = p[0]; num.textContent = left;
+    if (p[2] !== null) { orb.style.transitionDuration = p[1] + "s"; orb.classList.toggle("in", p[2]); }
+    cnt.textContent = "Breath " + (breath + 1) + " of " + TOTAL;
+  }
+  function tick() {
+    left--;
+    if (left > 0) { num.textContent = left; return; }
+    ph++;
+    if (ph >= PH.length) { ph = 0; breath++; if (breath >= TOTAL) { finish(); return; } }
+    setPhase();
+  }
+  function reset(msg, again) {
+    clearInterval(t); t = null;
+    orb.style.transitionDuration = "2s"; orb.classList.remove("in");
+    num.textContent = "💗"; lab.textContent = msg; cnt.textContent = "";
+    btn.textContent = again ? "Breathe again" : "Breathe with me";
+  }
+  function finish() { reset("Well done, my love. You’re okay. 💗", true); }
+  btn.addEventListener("click", () => {
+    if (t) { reset(IDLE, false); return; }
+    breath = 0; ph = 0; btn.textContent = "Stop"; setPhase(); t = setInterval(tick, 1000);
+  });
+  w.stopBreath = () => reset(IDLE, false);
+  return w;
+}
+
+WHEN.forEach((L, idx) => {
+  const art = document.createElement("article"); art.className = "lt";
+  const pid = "lt" + idx;
+  art.innerHTML = '<button type="button" class="lt-env" aria-expanded="false" aria-controls="' + pid + '"><span class="lt-flap"></span><span class="lt-title"></span><span class="lt-seal">💗</span><span class="lt-hint">tap to open</span></button><div class="lt-paper" id="' + pid + '"><div class="lt-clip"><div class="lt-text"></div></div></div>';
+  art.querySelector(".lt-title").textContent = L.title;
+  const box = art.querySelector(".lt-text");
+  const paras = L.text.trim().split(/\n\s*\n/);
+  let br = null;
+  paras.forEach((t, i) => {
+    if (t.trim() === "{{breathe}}") { br = breathWidget(); br.style.setProperty("--i", i); box.appendChild(br); return; }
+    const p = document.createElement("p"); p.textContent = t.trim(); p.style.setProperty("--i", i);
+    if (i === 0) p.className = "lt-hi";
+    box.appendChild(p);
+  });
+  const sg = document.createElement("p"); sg.className = "lt-sign"; sg.textContent = L.sign || "Yours, always 💗"; sg.style.setProperty("--i", paras.length);
+  box.appendChild(sg);
+  const btn = art.querySelector(".lt-env"), hint = art.querySelector(".lt-hint");
+  btn.addEventListener("click", e => {
+    const on = !art.classList.contains("open");
+    art.classList.toggle("open", on);
+    btn.setAttribute("aria-expanded", on ? "true" : "false");
+    hint.textContent = on ? "tap to close" : "tap to open";
+    if (on) {
+      let x = e.clientX, y = e.clientY;
+      if (!e.detail) { const r = btn.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+      burst(x, y, 10);
+      if (L.fx === "rain") setTimeout(() => rain(36), 500);
+      setTimeout(() => art.scrollIntoView({behavior: "smooth", block: "start"}), 250);
+    } else if (br) br.stopBreath();
+  });
+  $("env").appendChild(art);
 });
 
 FAVORITES.forEach(t => {
